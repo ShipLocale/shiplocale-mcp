@@ -5,7 +5,7 @@ export interface Config {
   scopes: string[];
 }
 
-const VALID_SCOPES = ["read", "translate", "push"] as const;
+const VALID_SCOPES = ["read", "translate", "push", "health"] as const;
 
 export function loadConfig(): Config {
   const apiUrl = (process.env.SHIPLOCALE_API_URL ?? "https://api.shiplocale.com").replace(/\/+$/, "");
@@ -19,7 +19,7 @@ export function loadConfig(): Config {
     );
   }
 
-  const scopes = (process.env.SHIPLOCALE_SCOPES ?? "read translate")
+  const scopes = (process.env.SHIPLOCALE_SCOPES ?? "read translate health")
     .split(/[\s,]+/)
     .filter(Boolean);
 

@@ -78,7 +78,7 @@ export class ShipLocaleClient {
     let hint = "";
     if (status === 403) {
       hint =
-        " The API key is missing the scope this endpoint requires (read / translate / push). " +
+        " The API key is missing the scope this endpoint requires (read / translate / health / push). " +
         "Mint a key with the needed scope in the dashboard and update SHIPLOCALE_SCOPES.";
     } else if (status === 402) {
       hint = " This feature requires an Indie or Pro plan.";

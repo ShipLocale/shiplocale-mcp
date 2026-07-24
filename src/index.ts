@@ -5,6 +5,7 @@ import { loadConfig } from "./config.js";
 import { ShipLocaleClient } from "./client.js";
 import { registerReadTools } from "./tools/read.js";
 import { registerDraftTools } from "./tools/draft.js";
+import { registerHealthTools } from "./tools/health.js";
 import { registerPushTools } from "./tools/push.js";
 
 async function main(): Promise<void> {
@@ -18,6 +19,7 @@ async function main(): Promise<void> {
 
   registerReadTools(server, client);
   if (config.scopes.includes("translate")) registerDraftTools(server, client);
+  if (config.scopes.includes("health")) registerHealthTools(server, client);
   if (config.scopes.includes("push")) registerPushTools(server, client);
 
   await server.connect(new StdioServerTransport());

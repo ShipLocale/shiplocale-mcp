@@ -1,6 +1,6 @@
 # shiplocale-mcp
 
-MCP server for [ShipLocale](https://shiplocale.com) — lets Claude (or any MCP client) read and edit your localized App Store / Google Play metadata: app copy, release notes, IAP display names, screenshot texts, target languages, and — optionally, behind an elevated scope — push approved copy to the live store listing.
+MCP server for [ShipLocale](https://shiplocale.com) — lets Claude (or any MCP client) read and edit your localized App Store / Google Play metadata: app copy, release notes, IAP display names, screenshot texts, target languages, Store Health diagnostics, and — optionally, behind an elevated scope — push approved copy to the live store listing.
 
 ## How it works
 
@@ -19,11 +19,12 @@ API keys are an Indie/Pro plan feature. In the ShipLocale dashboard: **Settings 
 |---|---|
 | `read` | Read apps, metadata, releases, screenshot texts, target languages |
 | `translate` | Edit local drafts, trigger AI generation/translation |
+| `health` | Read Store Health reports/overview and toggle finding suppressions |
 | `push` | Write to the live App Store / Google Play listing — add only if you want the agent able to ship |
 
 You'll get a `clientId` (`slk_...`) and a `clientSecret` (`sls_...`, shown once).
 
-**Recommended:** mint a `read translate` key. Add `push` only when you explicitly want agentic store pushes.
+**Recommended:** mint a `read translate health` key. Add `push` only when you explicitly want agentic store pushes.
 
 ### 2. Configure your MCP client
 
@@ -35,7 +36,7 @@ Environment variables:
 |---|---|---|---|
 | `SHIPLOCALE_CLIENT_ID` | yes | — | API key client ID (`slk_...`) |
 | `SHIPLOCALE_CLIENT_SECRET` | yes | — | API key secret (`sls_...`) |
-| `SHIPLOCALE_SCOPES` | no | `read translate` | Space-separated scopes to request — must be a subset of what the key holds |
+| `SHIPLOCALE_SCOPES` | no | `read translate health` | Space-separated scopes to request — must be a subset of what the key holds |
 | `SHIPLOCALE_API_URL` | no | `https://api.shiplocale.com` | Override for local development |
 
 **Claude Code:**
@@ -94,6 +95,15 @@ Auth is OAuth client-credentials against `POST /connect/token`; the server cache
 | `update_target_languages` | Set target locales (account / app / IAP level) |
 | `update_screenshot_text` / `update_screenshot_translation` | Edit slot base text / override one translation |
 | `translate_screenshot_texts` | Async translation of all screenshot texts |
+
+### Store Health (`health` scope)
+
+| Tool | Description |
+|---|---|
+| `get_health_report` | Errors/warnings for an app, with suppression state per finding |
+| `refresh_health` | Force an immediate re-check, bypassing the staleness TTL |
+| `get_health_overview` | Portfolio-wide error/warning counts (Pro plan only) |
+| `set_health_suppression` / `clear_health_suppression` | Ignore / un-ignore a finding workspace-wide |
 
 ### Store push (`push` scope — irreversible, live listing)
 
