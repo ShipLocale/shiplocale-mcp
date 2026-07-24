@@ -1,0 +1,1 @@
+# shiplocale-mcp
