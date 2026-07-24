@@ -1,0 +1,37 @@
+{
+  "name": "@shiplocale/shiplocale-mcp",
+  "version": "0.1.0",
+  "description": "MCP server for ShipLocale — manage localized App Store / Google Play metadata from any MCP client",
+  "license": "MIT",
+  "keywords": ["mcp", "modelcontextprotocol", "shiplocale", "app-store", "google-play", "localization", "aso"],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ShipLocale/shiplocale-mcp.git"
+  },
+  "homepage": "https://shiplocale.com",
+  "type": "module",
+  "bin": {
+    "shiplocale-mcp": "dist/index.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsc",
+    "prepublishOnly": "npm run build",
+    "dev": "tsc --watch",
+    "start": "node dist/index.js",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.29.0",
+    "zod": "^4.4.3"
+  },
+  "devDependencies": {
+    "@types/node": "^26.1.1",
+    "typescript": "^7.0.2"
+  }
+}
