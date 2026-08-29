@@ -17,8 +17,8 @@ API keys are an Indie/Pro plan feature. In the ShipLocale dashboard: **Settings 
 
 | Scope | Grants |
 |---|---|
-| `read` | Read apps, metadata, releases, screenshot texts, target languages |
-| `translate` | Edit local drafts, trigger AI generation/translation |
+| `read` | Read apps, metadata, releases, screenshot texts, media library, target languages |
+| `translate` | Edit local drafts, assign media to screenshot slots, trigger AI generation/translation |
 | `health` | Read Store Health reports/overview and toggle finding suppressions |
 | `push` | Write to the live App Store / Google Play listing — add only if you want the agent able to ship |
 
@@ -79,6 +79,9 @@ Auth is OAuth client-credentials against `POST /connect/token`; the server cache
 | `list_releases` / `get_release_notes` | Releases and their What's New in every locale |
 | `get_target_languages` | Target locales at account / app / IAP level |
 | `get_screenshot_texts` | Screenshot headlines/captions + translations per slot |
+| `list_media_folders` | Media-library folder tree with per-folder asset counts |
+| `list_media` | Uploaded images in the media library — search, sort, page |
+| `get_screenshot_slots` | Which media asset each screenshot slot holds, per device/locale |
 | `get_character_limits` | Per-field hard character limits |
 
 ### Local drafts (`translate` scope — never touches the store)
@@ -95,6 +98,7 @@ Auth is OAuth client-credentials against `POST /connect/token`; the server cache
 | `update_target_languages` | Set target locales (account / app / IAP level) |
 | `update_screenshot_text` / `update_screenshot_translation` | Edit slot base text / override one translation |
 | `translate_screenshot_texts` | Async translation of all screenshot texts |
+| `assign_screenshot_slot` / `clear_screenshot_slot` | Put a media asset into a slot / empty it (base slot or one locale) |
 
 ### Store Health (`health` scope)
 

@@ -5,6 +5,7 @@ import { loadConfig } from "./config.js";
 import { ShipLocaleClient } from "./client.js";
 import { registerReadTools } from "./tools/read.js";
 import { registerDraftTools } from "./tools/draft.js";
+import { registerMediaReadTools, registerMediaWriteTools } from "./tools/media.js";
 import { registerHealthTools } from "./tools/health.js";
 import { registerPushTools } from "./tools/push.js";
 
@@ -14,11 +15,15 @@ async function main(): Promise<void> {
 
   const server = new McpServer({
     name: "shiplocale",
-    version: "0.1.0",
+    version: "0.2.0",
   });
 
   registerReadTools(server, client);
-  if (config.scopes.includes("translate")) registerDraftTools(server, client);
+  registerMediaReadTools(server, client);
+  if (config.scopes.includes("translate")) {
+    registerDraftTools(server, client);
+    registerMediaWriteTools(server, client);
+  }
   if (config.scopes.includes("health")) registerHealthTools(server, client);
   if (config.scopes.includes("push")) registerPushTools(server, client);
 
