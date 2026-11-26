@@ -3,8 +3,8 @@ import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import type { ShipLocaleClient } from "../client.js";
 import { json } from "./util.js";
 
-/** The five device types ScreenshotDeviceType defines; slots are keyed by one of these. */
-const DEVICE_TYPES = ["IPhone69", "IPad13", "AndroidPhone", "Android7In", "Android10In"] as const;
+/** The six device types ScreenshotDeviceType defines; slots are keyed by one of these. */
+const DEVICE_TYPES = ["IPhone69", "IPhoneDuo", "IPad13", "AndroidPhone", "Android7In", "Android10In"] as const;
 
 const deviceType = z.enum(DEVICE_TYPES);
 

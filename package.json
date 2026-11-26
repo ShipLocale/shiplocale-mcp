@@ -1,6 +1,6 @@
 {
   "name": "@shiplocale/shiplocale-mcp",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "MCP server for ShipLocale — manage localized App Store / Google Play metadata from any MCP client",
   "license": "MIT",
   "keywords": [
